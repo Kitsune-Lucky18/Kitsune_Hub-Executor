@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitsune Hub | Premium Roblox Executor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: #000000; color: #ffffff; line-height: 1.7; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 30px; }
+        
+        /* Animated background */
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
+        .bg-animation::before { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%); top: -200px; left: -100px; animation: float 20s infinite ease-in-out; }
+        .bg-animation::after { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%); bottom: -200px; right: -100px; animation: float 25s infinite ease-in-out reverse; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -50px) scale(1.1); } }
+        
+        /* Navbar */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.2rem 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(30px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.3s; }
+        .navbar.scrolled { background: rgba(0, 0, 0, 0.9); }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a { color: rgba(255, 255, 255, 0.6); text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #a855f7, #ec4899); transition: width 0.3s; }
+        .nav-links a:hover { color: #ffffff; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-download { padding: 0.6rem 1.8rem; background: linear-gradient(135deg, #a855f7, #ec4899); border-radius: 50px; color: white !important; text-decoration: none; font-weight: 600; font-size: 0.85rem; transition: transform 0.3s, box-shadow 0.3s; }
+        .nav-download:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4); }
+        
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; z-index: 1; padding-top: 100px; }
+        .hero-content { max-width: 900px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.5rem; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 50px; color: #c084fc; font-size: 0.85rem; font-weight: 500; margin-bottom: 2rem; }
+        .hero h1 { font-size: 5.5rem; font-weight: 800; margin-bottom: 1.5rem; line-height: 1.1; letter-spacing: -2px; }
+        .gradient-text { background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.2rem; color: rgba(255, 255, 255, 0.6); max-width: 650px; margin: 0 auto 3rem; font-weight: 300; line-height: 1.8; }
+        .hero-buttons { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { padding: 1rem 3rem; background: linear-gradient(135deg, #a855f7, #ec4899); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1rem; transition: transform 0.3s, box-shadow 0.3s; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(168, 85, 247, 0.4); }
+        .btn-secondary { padding: 1rem 3rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1rem; transition: all 0.3s; }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+        
+        /* Glass Card */
+        .glass-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 24px; padding: 2.5rem; }
+        
+        /* Sections */
+        section { padding: 8rem 0; position: relative; z-index: 1; }
+        .section-label { display: inline-block; padding: 0.4rem 1.2rem; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 50px; color: #c084fc; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+        .section-title { font-size: 3.2rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; letter-spacing: -1px; }
+        .section-subtitle { color: rgba(255, 255, 255, 0.5); font-size: 1.1rem; max-width: 600px; margin: 0 auto 4rem; font-weight: 300; }
+        
+        /* About */
+        .about-content { text-align: center; max-width: 800px; margin: 0 auto; }
+        .about-content p { color: rgba(255, 255, 255, 0.6); font-size: 1.1rem; line-height: 1.9; }
+        .creator-box { display: inline-flex; align-items: center; gap: 1rem; padding: 1.5rem 2.5rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; margin-top: 2.5rem; }
+        .creator-box a { color: #ec4899; text-decoration: none; font-weight: 600; }
+        .creator-box a:hover { text-decoration: underline; }
+        
+        /* README */
+        .readme-content { color: rgba(255, 255, 255, 0.7); }
+        .readme-content h3 { color: #ffffff; font-size: 1.5rem; margin: 2.5rem 0 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+        .readme-content h3:first-child { margin-top: 0; }
+        .readme-content p { margin-bottom: 1rem; line-height: 1.8; }
+        .readme-content ul { margin-left: 1.5rem; margin-bottom: 1rem; }
+        .readme-content li { margin-bottom: 0.7rem; line-height: 1.7; }
+        .readme-content code { background: rgba(168, 85, 247, 0.15); padding: 0.3rem 0.7rem; border-radius: 6px; font-family: 'Courier New', monospace; color: #c084fc; font-size: 0.9rem; }
+        
+        /* Features */
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .feature-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 2rem; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .feature-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.04); border-color: rgba(168, 85, 247, 0.3); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+        .feature-icon { font-size: 2rem; margin-bottom: 1.2rem; filter: grayscale(0.2); }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 0.8rem; color: #ffffff; font-weight: 600; }
+        .feature-card p { color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; line-height: 1.7; }
+        
+        /* Download */
+        .download-wrapper { text-align: center; }
+        .download-box { display: inline-block; padding: 4rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 30px; max-width: 700px; }
+        .download-icon { font-size: 4rem; margin-bottom: 2rem; display: block; }
+        .download-box h2 { font-size: 2.8rem; margin-bottom: 1rem; }
+        .download-box p { color: rgba(255, 255, 255, 0.5); margin-bottom: 2.5rem; }
+        .download-btn { display: inline-flex; align-items: center; gap: 0.8rem; padding: 1.2rem 3.5rem; background: linear-gradient(135deg, #a855f7, #ec4899); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s; }
+        .download-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(168, 85, 247, 0.5); }
+        .download-info { margin-top: 2rem; color: rgba(255, 255, 255, 0.3); font-size: 0.85rem; }
+        
+        /* Footer */
+        footer { padding: 4rem 0 2rem; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; position: relative; z-index: 1; }
+        .footer-links { display: flex; justify-content: center; gap: 3rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .footer-links a { color: rgba(255, 255, 255, 0.4); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: #ec4899; }
+        .copyright { color: rgba(255, 255, 255, 0.2); font-size: 0.85rem; }
+        .copyright a { color: #c084fc; text-decoration: none; }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; letter-spacing: -1px; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2.2rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .download-box { padding: 2.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo"><span>Kitsune</span> Hub</div>
+            <div class="nav-links">
+                <a href="#about">Tentang</a>
+                <a href="#readme">README</a>
+                <a href="#features">Fitur</a>
+                <a href="#download">Download</a>
+                <a href="https://youtube.com/@KitsuneeIsMe" target="_blank">YouTube</a>
+                <a href="#download" class="nav-download">Download</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-badge">🦊 Kitsune Hub Executor v1.0</div>
+            <h1>
+                <span class="gradient-text">Power Meets</span><br>
+                <span class="gradient-text">Elegance</span>
+            </h1>
+            <p>Executor Roblox paling elegan dengan performa tinggi, UI premium, dan teknologi AI terintegrasi untuk pengalaman scripting tanpa batas.</p>
+            <div class="hero-buttons">
+                <a href="#download" class="btn-primary">Download Sekarang</a>
+                <a href="https://youtube.com/@KitsuneeIsMe" target="_blank" class="btn-secondary">YouTube Channel</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="container">
+            <div style="text-align: center;">
+                <div class="section-label">Tentang</div>
+                <h2 class="section-title">Siapa Pembuatnya?</h2>
+            </div>
+            <div class="about-content">
+                <p>Kitsune Hub Executor dikembangkan dengan dedikasi tinggi untuk memberikan pengalaman eksekusi script Roblox yang belum pernah ada sebelumnya. Menggabungkan estetika modern dengan performa yang tak tertandingi.</p>
+                <div class="creator-box">
+                    <span>👤</span>
+                    <div>
+                        <p style="margin: 0; color: rgba(255, 255, 255, 0.4); font-size: 0.85rem;">Dibuat oleh</p>
+                        <a href="https://youtube.com/@KitsuneeIsMe" target="_blank" style="font-size: 1.1rem;">@KitsuneeIsMe</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- README -->
+    <section id="readme" class="readme">
+        <div class="container">
+            <div class="section-label">Dokumentasi</div>
+            <h2 class="section-title" style="text-align: center;">README</h2>
+            <div class="glass-card readme-content">
+                <h3>📖 Deskripsi</h3>
+                <p>Kitsune Hub Executor adalah aplikasi executor Roblox kelas berat yang dibangun dengan arsitektur C# dan .NET Framework. Dirancang khusus untuk memberikan performa maksimal dalam mengeksekusi script Lua dengan kompatibilitas tinggi.</p>
+                
+                <h3>✨ Fitur Utama</h3>
+                <ul>
+                    <li>Eksekusi script instan dengan latensi minimal</li>
+                    <li>Antarmuka premium dengan dark elegant theme</li>
+                    <li>Teknologi AI untuk saran dan otomatisasi script</li>
+                    <li>Kompatibilitas penuh dengan library Lua populer</li>
+                    <li>Pembaruan rutin untuk support versi Roblox terbaru</li>
+                </ul>
+                
+                <h3>⚙️ Persyaratan</h3>
+                <ul>
+                    <li>Windows 10/11 (Rekomendasi 64-bit)</li>
+                    <li>.NET Framework 4.8 atau lebih baru</li>
+                    <li>Koneksi internet (untuk aktivasi pertama)</li>
+                </ul>
+                
+                <h3>🚀 Instalasi</h3>
+                <ul>
+                    <li>Download file ZIP dari website ini</li>
+                    <li>Extract semua file ke folder pilihan</li>
+                    <li>Jalankan <code>Kitsune Hub Executor.exe</code></li>
+                    <li>Buka Roblox dan masuk ke game</li>
+                    <li>Masukkan script dan klik Execute</li>
+                </ul>
+                
+                <h3>⚠️ Disclaimer</h3>
+                <p>Tool ini dibuat untuk keperluan edukasi dan pengujian. Developer tidak bertanggung jawab atas penyalahgunaan. Gunakan sesuai Terms of Service Roblox.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <div style="text-align: center;">
+                <div class="section-label">Keunggulan</div>
+                <h2 class="section-title">Fitur Premium</h2>
+                <p class="section-subtitle">Teknologi terdepan untuk performa maksimal</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Ultra Performance</h3>
+                    <p>Eksekusi script dengan kecepatan kilat dan stabilitas tinggi tanpa lag.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Elegant UI</h3>
+                    <p>Desain premium dengan nuansa hitam elegan dan animasi yang smooth.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Smart AI</h3>
+                    <p>AI terintegrasi untuk analisis script dan rekomendasi otomatis.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Secure & Safe</h3>
+                    <p>Dibangun dengan protokol keamanan tingkat tinggi dan stabilitas sistem.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Always Updated</h3>
+                    <p>Pembaruan berkala untuk kompatibilitas dengan update Roblox terbaru.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Full Lua Support</h3>
+                    <p>Dukungan penuh untuk semua library Lua dan Roblox API functions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="download">
+        <div class="container">
+            <div class="download-wrapper">
+                <div class="section-label">Unduh</div>
+                <h2 class="section-title">Download Sekarang</h2>
+                <p class="section-subtitle">Dapatkan Kitsune Hub Executor gratis</p>
+                <div class="download-box">
+                    <span class="download-icon">📦</span>
+                    <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Kitsune Hub Executor</h2>
+                    <p style="margin-bottom: 2rem;">Versi 1.0 | Windows | ZIP Archive</p>
+                    <a href="Kitsune%20Hub%20Executor.zip" download="Kitsune Hub Executor.zip" class="download-btn">
+                        ⬇ Download ZIP
+                    </a>
+                    <div class="download-info">
+                        Ukuran: ~5MB | Windows 10/11 | .NET Framework 4.8+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://youtube.com/@KitsuneeIsMe" target="_blank">YouTube</a>
+                <a href="#readme">README</a>
+                <a href="#features">Fitur</a>
+                <a href="#download">Download</a>
+            </div>
+            <p class="copyright">© 2026 <a href="https://youtube.com/@KitsuneeIsMe" target="_blank">KitsuneeIsMe</a> | Kitsune Hub Executor</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
